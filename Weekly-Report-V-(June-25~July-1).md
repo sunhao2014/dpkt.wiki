@@ -8,7 +8,7 @@
 
 1. Initial investigation on immigrating the `dpkt` to Python 3.
 
-1. Get started on is the documentation for readthedocs.
+1. Get started on the documentation for readthedocs.
 
 ## Plan for the next week
 1. Solve the on deck and in progress issues and fix related bugs.
