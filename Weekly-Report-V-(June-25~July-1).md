@@ -15,7 +15,7 @@ Currently there's no update to the property `opts` and `data`, we update the `le
    * Use `2to3` to get an initial result.
    * Fix the issues manually to make dpkt compatible to py3.
    * Set up environments to test code on py3.
-   * If there are other problems on py 2.x, fix the manually.
+   * If there are other problems on py 2.x, fix them manually.
 
 1. Get started on the documentation for readthedocs.
    We mainly focus on two aspects of the documentation.
