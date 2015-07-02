@@ -6,7 +6,7 @@
 
 1. Fix [Issue #77: HTTP responses with no body cause other responses to be consumed](https://github.com/kbandla/dpkt/issues/77). Sent out PR #201 on that issue.
 
-1. Initial investigation on immigrating the `dpkt` to Python 3.
+1. Initial investigation on migrating the `dpkt` to Python 3.
 
 1. Get started on the documentation for readthedocs.
 
