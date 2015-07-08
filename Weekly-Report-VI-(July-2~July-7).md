@@ -1,7 +1,10 @@
 # Weekly Report VI
 
 ## Done this week
-
+The mainly job done this week is to migrate `dpkt.py`, `decorators.py`, `crc32c.py` and `sctp.py` to Python 3. Please check more details on `migrate_py3` branch, https://github.com/kbandla/dpkt/compare/migrate_py3. Specifically, the migration job contains 4 aspects, which are listed as follows.
+1.  Use `2to3` to get an initial result which is compatible for Python 3. `2to3` can automatically solve the following migration issues (however there are still some issues needed to be fixed manually, which will be elaborated in Point 2 ~ 4).
+*  
+   
 http://python-future.org/compatible_idioms.html#metaclasses
 Can we use `six` as an additional dependency?
 
