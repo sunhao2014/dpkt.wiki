@@ -32,3 +32,28 @@ _Python 2 & 3_
 cnt = (n // 2) * 2
 a = array.array('H', buf[:cnt])
 ```
+
+**_except_**
+
+In Python 2 the syntax to catch exceptions have changed from:
+``` python
+except (Exception1, Exception2), target:
+```
+to the clearer Python 3 syntax:
+``` python
+except (Exception1, Exception2) as target:
+```
+
+
+No need to change
+`arp.py
+pppoe.py
+gre.py
+hsrp.py
+rtp.py
+rx.py
+sll.py
+smb.py
+ssl_ciphersuites.py
+tpkt.py
+yahoo.py`
