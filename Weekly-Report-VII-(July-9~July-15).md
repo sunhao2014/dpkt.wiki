@@ -80,7 +80,7 @@ Following Kiran's suggestion, I created an initial version of the migration note
 This still is an important issue need to handle during migration. Different modules may have different solutions. I plan to write an article to elaborate on this issue next week.
 
 
-Also this week I spent a short time on investigate PR #203 and left a comment.
+Also this week I spent a short time on investigate [PR #203](https://github.com/kbandla/dpkt/pull/203) and left a comment.
 
 ## General Plan
 ![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
