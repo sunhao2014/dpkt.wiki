@@ -5,6 +5,20 @@ l = buf.split(chr(IAC))
     else:
         l = buf.split(struct.pack("B", IAC))
 
+            if sys.version_info < (3,):
+                buf += chr(i) + label
+            else:
+                buf += struct.pack("B",i) + label
+
+
+import sys
+
+if sys.version_info < (3,):
+    def compatible_ord(char):
+        return ord(char)
+else:
+    def compatible_ord(char):
+        return char
 
  o = compatible.compatible_ord(w[0])
 
