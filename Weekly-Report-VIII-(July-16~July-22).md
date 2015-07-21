@@ -56,3 +56,9 @@ from Python 2.6, so unless you are supporting Python 2.5 or earlier you can swit
 while len(buf) > FCS_LENGTH:
             ie_id = struct.unpack('B', (buf[0]))[0]
 ```
+
+
+            if sys.version_info < (3,):
+                s = '%s\x00%s\x00' % (self.filename, self.mode)
+            else:
+                s = self.filename + b'\x00' + self.mode + b'\x00'
