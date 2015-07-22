@@ -1,4 +1,4 @@
-# Weekly Report VII
+# Weekly Report VIII
 
 ## Done this week
 
@@ -7,7 +7,7 @@ The major progress I've made this week is to continue migrating `dpkt` to Python
 
 Specifically, there are some key points and modifications during the migration.
 
-**_`chr` and `ord` built-in function_**
+**_1. `chr` and `ord` built-in function_**
 
 For `ord(c)`, given a string of length one, it'll return an integer representing the Unicode code point of the character when the argument is a unicode object, or the value of the byte when the argument is an 8-bit string. While for `chr(i)`, it'll return a string of one character whose ASCII code is the integer i.
 
@@ -52,42 +52,74 @@ o = compatible.compatible_ord(w[0])
 ```
 
 
-    try:
-        import StringIO
-        fobj = StringIO.StringIO(data)
-    except ImportError:
-        import io
-        fobj = io.BytesIO(data)
+**_2. `StringIO` and `BytesIO`_**
+
+From [What’s New In Python 3.0](https://docs.python.org/3.0/whatsnew/3.0.html):
+> The `StringIO` and `cStringIO` modules are gone. Instead, import the `io` module and use `io.StringIO` or `io.BytesIO` for text and data respectively.
+
+Thus in the project, every time we use `StringIO` or `cStringIO`, we need to update the code to make it compatible with both Python 2 and Python 3. See the sample code below.
+
+``` python
+try:
+    import StringIO
+    fobj = StringIO.StringIO(data)
+except ImportError:
+    import io
+    fobj = io.BytesIO(data)
+```
 
 
-        if cnt > 0:
-            for _ in range(cnt):
-                try:
-                    ts, pkt = next(iter(self))
+**_3. `next` method of the iterator._**
 
+In Python 2 iterators have a `.next()` method you use to get the next value from the iterator. For instance,
 
-
-In Python 2 iterators have a .next() method you use to get the next value from the iterator.
+``` python
 >>> i = iter(range(5))
 >>> i.next()
 0
 >>> i.next()
 1
-This special method has in Python 3 been renamed to .__next__() to be consistent with
-the naming of special attributes elswhere in Python. However, you should generally not
-call it directly, but instead use the builtin next() function. This function is also available
-from Python 2.6, so unless you are supporting Python 2.5 or earlier you can switch.
-
-
-`ieee80211.py`
-
-``` python
-while len(buf) > FCS_LENGTH:
-            ie_id = struct.unpack('B', (buf[0]))[0]
 ```
 
+This special method has in Python 3 been renamed to `.__next__()` to be consistent with the naming of special attributes elswhere in Python. However, we should generally not call it directly, but instead use the builtin is `next()` function. This function is also available from Python 2.6. Here is an example.
 
-            if sys.version_info < (3,):
-                s = '%s\x00%s\x00' % (self.filename, self.mode)
-            else:
-                s = self.filename + b'\x00' + self.mode + b'\x00'
+``` python
+for _ in range(cnt):
+    try:
+        ts, pkt = next(iter(self))
+```
+
+**_4. Format string._**
+
+Sometimes we use the format string in the project. Below is an example.
+
+``` python
+s = '%s\x00%s\x00' % (self.filename, self.mode)
+```
+
+However, recall that we deal with `bytes` data but not `str` in Python 3. So the format string would not work properly in Python 3. The above code needs to be updated as follows.
+
+``` python
+if sys.version_info < (3,):
+    s = '%s\x00%s\x00' % (self.filename, self.mode)
+else:
+    s = self.filename + b'\x00' + self.mode + b'\x00'
+```
+
+## Issues need discussion
+
+**_Test related_**
+
+**_dd_**
+
+## General Plan
+![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
+
+## Plan for next week
+
+As discussed with Kiran, this week and next week are tow "critical" weeks. Hopefully we'll have an initial working `dpkt` package on Python by the end of next week. There are still some tasks need to be finished during the next week.
+
+1. Finish the pending module migration (see the table in the very beginning of the report to get more details).
+1. Setup `tox` on local machine and make sure the package is able to pass all the test cases on Python 2 and 3.
+1. Maybe update the `travis-ci` automatic build check of the project.
+1. Solve the problems and comments Kiran and other contributors give.
