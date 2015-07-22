@@ -3,7 +3,10 @@
 ## Done this week
 
 The major progress I've made this week is to continue migrating `dpkt` to Python 3. Now there is a initial version which could run on Python 3. Except a few specific module(which needs some more time to investigate), most module can work properly and pass the all tests on both Python 2 and 3. The following is a checklist for the migration job.
-
+![](https://cloud.githubusercontent.com/assets/5916357/8826862/f3b8a7b0-30bb-11e5-8977-3d47aaf87fa1.png)
+![](https://cloud.githubusercontent.com/assets/5916357/8826913/3dcf647e-30bc-11e5-8692-12254efd978e.png)
+![](https://cloud.githubusercontent.com/assets/5916357/8826941/87606f0c-30bc-11e5-9086-6231e872ceec.png)
+![](https://cloud.githubusercontent.com/assets/5916357/8826910/3d3f29e0-30bc-11e5-8302-027cfe8c4fca.png)
 
 Specifically, there are some key points and modifications during the migration.
 
@@ -69,7 +72,7 @@ except ImportError:
 ```
 
 
-**_3. `next` method of the iterator._**
+**_3. `next` method of the iterator_**
 
 In Python 2 iterators have a `.next()` method you use to get the next value from the iterator. For instance,
 
@@ -89,7 +92,7 @@ for _ in range(cnt):
         ts, pkt = next(iter(self))
 ```
 
-**_4. Format string._**
+**_4. Format string_**
 
 Sometimes we use the format string in the project. Below is an example.
 
