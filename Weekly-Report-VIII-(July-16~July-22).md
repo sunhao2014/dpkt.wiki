@@ -117,7 +117,7 @@ else:
 
 ## Plan for next week
 
-As discussed with Kiran, this week and next week are tow "critical" weeks. Hopefully we'll have an initial working `dpkt` package on Python by the end of next week. There are still some tasks need to be finished during the next week.
+As discussed with Kiran, this week and next week are two "critical" weeks. Hopefully we'll have an initial working `dpkt` package on Python by the end of next week. There are still some tasks need to be finished during the next week.
 
 1. Finish the pending module migration (see the table in the very beginning of the report to get more details).
 1. Setup `tox` on local machine and make sure the package is able to pass all the test cases on Python 2 and 3.
