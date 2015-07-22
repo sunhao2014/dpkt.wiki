@@ -3,6 +3,9 @@
 ## Done this week
 
 The major progress I've made this week is to continue migrating `dpkt` to Python 3. Now there is a initial version which could run on Python 3. Except a few specific module(which needs some more time to investigate), most module can work properly and pass the all tests on both Python 2 and 3. The following is a checklist for the migration job.
+
+_Summary: 66 modules total, 63 modules done, 2 modules pending, 1 module in progress._
+
 ![](https://cloud.githubusercontent.com/assets/5916357/8826862/f3b8a7b0-30bb-11e5-8977-3d47aaf87fa1.png)
 ![](https://cloud.githubusercontent.com/assets/5916357/8826913/3dcf647e-30bc-11e5-8692-12254efd978e.png)
 ![](https://cloud.githubusercontent.com/assets/5916357/8826941/87606f0c-30bc-11e5-9086-6231e872ceec.png)
@@ -113,7 +116,12 @@ else:
 
 **_Test related_**
 
-**_dd_**
+Currently the build is always failing due to our solution to metaclass problem. See the following snapshot.
+![](https://cloud.githubusercontent.com/assets/5916357/8827124/469ea92e-30bd-11e5-8395-f1c03f963bd6.png)
+
+1. How to deal with this problem?
+1. Should we config the `travis-ci` to add Python 3 build?
+1. Should we add some test cases to increase the test coverage?
 
 ## General Plan
 ![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
@@ -126,3 +134,4 @@ As discussed with Kiran, this week and next week are two "critical" weeks. Hopef
 1. Setup `tox` on local machine and make sure the package is able to pass all the test cases on Python 2 and 3.
 1. Maybe update the `travis-ci` automatic build check of the project.
 1. Solve the problems and comments Kiran and other contributors give.
+1. Finish writing the migration notes.
