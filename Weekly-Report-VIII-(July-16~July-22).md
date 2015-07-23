@@ -140,6 +140,20 @@ Currently the build is always failing due to our solution to metaclass problem. 
 
 Should we update `http.py` and `sip.py` module just like the way we solve `dpkt.py`?
 
+Also there is a alternative solution on https://wiki.python.org/moin/PortingToPy3k/BilingualQuickRef#metaclasses.
+
+> Syntax for creating instances with different metaclasses is very different between Python 2 and 3. Use the ability to call type instances as a way to portably create such instances. For example (from the `flufl.enum` package):
+
+``` python
+# Define the Enum class using metaclass syntax compatible with both Python 2
+# and Python 3.
+Enum = EnumMetaclass(str('Enum'), (), {
+    '__doc__': 'The public API Enum class.',
+})
+```
+
+> Here EnumMetaclass is the metaclass (duh!) and Enum is the class you're creating which has the custom metaclass. You pass in the base classes (of which there are none, hence the empty tuple) and the dictionary of attributes for the class you're creating.
+
 ## General Plan
 ![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
 
