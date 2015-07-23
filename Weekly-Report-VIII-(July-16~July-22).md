@@ -136,6 +136,10 @@ Currently the build is always failing due to our solution to metaclass problem. 
 1. Should we config the `travis-ci` to add Python 3 build?
 1. Should we add some test cases to increase the test coverage?
 
+**_Metaclass_**
+
+Should we update `http.py` and `sip.py` module just like the way we solve `dpkt.py`?
+
 ## General Plan
 ![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
 
