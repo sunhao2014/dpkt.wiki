@@ -136,11 +136,11 @@ Currently the build is always failing due to our solution to metaclass problem. 
 1. Should we config the `travis-ci` to add Python 3 build?
 1. Should we add some test cases to increase the test coverage?
 
-**_Metaclass_**
+**_Metaclasses_**
 
 Should we update `http.py` and `sip.py` module just like the way we solve `dpkt.py`?
 
-Also there is a alternative solution on https://wiki.python.org/moin/PortingToPy3k/BilingualQuickRef#metaclasses.
+Also there is an alternative solution on https://wiki.python.org/moin/PortingToPy3k/BilingualQuickRef#metaclasses.
 
 > Syntax for creating instances with different metaclasses is very different between Python 2 and 3. Use the ability to call type instances as a way to portably create such instances. For example (from the `flufl.enum` package):
 
