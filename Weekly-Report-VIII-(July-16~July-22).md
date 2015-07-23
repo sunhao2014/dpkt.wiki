@@ -152,3 +152,4 @@ As discussed with Kiran, this week and next week are two "critical" weeks. Hopef
 1. Maybe update the `travis-ci` automatic build check of the project.
 1. Solve the problems and comments Kiran and other contributors give.
 1. Finish writing the migration notes.
+1. Update the code based on the review.
