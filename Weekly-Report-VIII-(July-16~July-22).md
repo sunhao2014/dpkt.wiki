@@ -114,6 +114,19 @@ else:
 
 ## Issues need discussion
 
+**_Dictionary methods_**
+
+> In Python 2 dictionaries have the methods `iterkeys()`, `itervalues()` and `iteritems()` that return iterators instead of lists. In Python 3 the standard `keys()`, `values()` and `items()` return dictionary views, which are iterators, so the iterator variants become pointless and are removed.
+
+In our project, we can use `try / catch` to provide both support for Python 2 and 3.
+
+``` python
+try:
+    values = d.itervalues()
+except AttributeError:
+    values = d.values()
+```
+
 **_Test related_**
 
 Currently the build is always failing due to our solution to metaclass problem. See the following snapshot.
