@@ -39,6 +39,22 @@ Thus the metaclass syntax in `dpkt.py` module can be modified, which is both Pyt
 class Packet(_MetaPacket("Temp", (object,), {}))
 ```
 
+**_Import related_**
+
+> Python 3 changes the syntax for imports from within a package, requiring you to use the relative import syntax, saying `from . import mymodule` instead of the just `import mymodule`.
+
+Kiran mentioned a problem when setup on Python 3 (See below). The relative import is the key point. After fixing the import statements, this issue has been fixed.
+
+```
+Traceback (most recent call last):
+  File "setup.py", line 18, in <module>
+    package = __import__(package_name)
+  File "/home/travis/build/kbandla/dpkt/dpkt/__init__.py", line 11, in <module>
+    import ah
+ImportError: No module named 'ah'
+ERROR: FAIL could not package project - v = InvocationError('/home/travis/virtualenv/python3.4.2/bin/python /home/travis/build/kbandla/dpkt/setup.py sdist --formats=zip --dist-dir /home/travis/build/kbandla/dpkt/.tox/dist (see /home/travis/build/kbandla/dpkt/.tox/log/tox-0.log)', 1)
+```
+
 ## General Plan
 ![](https://cloud.githubusercontent.com/assets/5916357/8568806/dcc61808-25a3-11e5-97e0-407108940d71.png)
 
