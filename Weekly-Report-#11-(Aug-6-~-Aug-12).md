@@ -5,7 +5,7 @@ As planned last week, the process of this week is listed as follows.
 
 * Finish initial documentation improvement on `dpkt`. See https://github.com/kbandla/dpkt/compare/doc_improvement for more details. Open a new issue on the discussion of the document improvement on https://github.com/kbandla/dpkt/issues/212.
 
-* Investigate on issues.
+* Investigate on 7 issues.
 
  1. #199. ImportError: No module named test.
  1. #146. [patch] dns.unpack_name improvements.
